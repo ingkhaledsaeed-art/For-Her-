@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Reem ✨</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* --- ROYAL THEME CSS --- */
+    :root {
+      --gold: #FFD700;
+      --gold-dim: #C5A000;
+      --deep-bg: #0f0c29;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #24243e 0%, #0f0c29 100%);
+      font-family: 'Playfair Display', serif;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Stars Background */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+      background-size: 550px 550px, 350px 350px, 250px 250px;
+      background-position: 0 0, 40px 60px, 130px 270px;
+      animation: starAnim 60s linear infinite;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    @keyframes starAnim {
+      from { background-position: 0 0, 40px 60px, 130px 270px; }
+      to { background-position: 550px 550px, 390px 410px, 680px 820px; }
+    }
+
+    /* --- INTRODUCTION TEXT --- */
+    .intro-text {
+      position: absolute;
+      top: 10%;
+      text-align: center;
+      z-index: 10;
+      transition: opacity 0.5s;
+    }
+    
+    .intro-text h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      margin-bottom: 5px;
+    }
+    
+    .intro-text p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    /* --- LUXURY GIFT BOX --- */
+    .gift-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      z-index: 5;
+      cursor: pointer;
+      animation: float 4s ease-in-out infinite;
+      transition: transform 0.5s ease;
+    }
+    
+    .gift-container:hover { transform: scale(1.05); }
+
+    .gift-box {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #4b134f, #1e0b36);
+      border-radius: 10px;
+      box-shadow: 
+        0 0 20px rgba(75, 19, 79, 0.5),
+        inset 0 0 20px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .ribbon-v {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 100%;
+      background: linear-gradient(to right, #bf953f, #fcf6ba, #bf953f);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .lid {
+      position: absolute;
+      top: -25px;
+      left: -5px;
+      width: 190px;
+      height: 50px;
+      background: linear-gradient(135deg, #5c1861, #2d1052);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 6;
+      transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    
+    .lid .ribbon-v { height: 100%; }
+
+    .bow {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 40px;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(45deg, #bf953f, #fcf6ba);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .bow::before { left: 0; transform: rotate(-10deg); }
+    .bow::after { right: 0; transform: rotate(10deg); }
+
+    .tag {
+      position: absolute;
+      bottom: 20px;
+      right: -20px;
+      background: #fff;
+      color: #000;
+      padding: 5px 15px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.2rem;
+      transform: rotate(-10deg);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      border: 1px solid #ffd700;
+    }
+    .tag::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: 10px;
+      width: 1px; height: 15px;
+      background: #fff;
+      opacity: 0.7;
+    }
+
+    /* --- THE REVEAL (Stage) --- */
+    .stage {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 400px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s;
+      text-align: center;
+      z-index: 100;
+    }
+
+    .stage.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .card-content {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 40px 20px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* Elegant Cake */
+    .cake-lux {
+      position: relative;
+      width: 120px;
+      height: 90px;
+      /* FIX: Added 70px margin to top to separate from text */
+      margin: 70px auto 30px auto; 
+      cursor: pointer;
+    }
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fce4ec;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 #f8bbd0, inset 0 10px 20px rgba(255,255,255,0.5);
+    }
+    .layer-bottom { bottom: 0; width: 120px; height: 50px; background: #5e35b1; box-shadow: 0 4px 0 #4527a0; }
+    .layer-top { bottom: 50px; width: 90px; height: 40px; background: #7e57c2; box-shadow: 0 4px 0 #5e35b1; z-index: 2; }
+    
+    .icing {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 15px;
+      background: #fff;
+      border-radius: 10px 10px 15px 15px;
+      opacity: 0.9;
+    }
+
+    /* Candle */
+    .candle-lux {
+      position: absolute;
+      bottom: 90px; 
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 40px;
+      background: linear-gradient(to right, #bf953f, #fcf6ba, #bf953f);
+      border-radius: 4px;
+      z-index: 5;
+    }
+
+    /* Flame */
+    .flame-lux {
+      position: absolute;
+      top: -16px; 
+      left: 50%;
+      transform: translateX(-50%) rotate(-45deg); 
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffeb3b, #ff9800);
+      border-radius: 50% 0 50% 50%;
+      box-shadow: 0 0 15px #ff9800, 0 0 30px #ffeb3b;
+      animation: flicker 1s infinite alternate;
+      opacity: 1;
+      transition: 0.3s;
+    }
+    .flame-lux.off { opacity: 0; animation: none; }
+
+    /* Text Styling */
+    h1.bday-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 0px; /* Reduced margin here, using cake margin instead */
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    
+    p.instruction-text {
+      font-family: 'Playfair Display', serif;
+      color: #ddd;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .message-final {
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+    .message-final.visible { opacity: 1; transform: translateY(0); }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes flicker {
+      0% { opacity: 1; transform: translateX(-50%) rotate(-45deg) scale(1); }
+      100% { opacity: 0.8; transform: translateX(-50%) rotate(-45deg) scale(1.1); }
+    }
+    
+    .hidden { display: none !important; opacity: 0; }
+    .fade-out { opacity: 0; pointer-events: none; }
+
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div id="start-screen">
+    <div class="intro-text" id="intro-text">
+      <h2>A Gift For You</h2>
+      <p>(Tap the box to open)</p>
+    </div>
+
+    <div class="gift-container" onclick="openLuxGift()">
+      <div class="lid">
+        <div class="ribbon-v"></div>
+        <div class="bow"></div>
+      </div>
+      <div class="gift-box">
+        <div class="ribbon-v"></div>
+        <div class="tag">Reem</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="card-content">
+      <h1 class="bday-title">Happy Birthday<br>Reem</h1>
+      
+      <div class="cake-lux" onclick="blowLuxCandle()">
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-top"><div class="icing"></div></div>
+        
+        <div class="candle-lux">
+          <div class="flame-lux" id="flame"></div>
+        </div>
+
+      </div>
+
+      <p class="instruction-text" id="instr">Make a wish & tap the flame ✨</p>
+      
+      <div class="message-final" id="final-msg">
+        May your year be as<br>bright as your smile!<br>❤️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* --- LOGIC --- */
+    
+    function openLuxGift() {
+      const lid = document.querySelector('.lid');
+      const container = document.querySelector('.gift-container');
+      const intro = document.getElementById('intro-text');
+      const startScreen = document.getElementById('start-screen');
+      const stage = document.getElementById('stage');
+
+      intro.classList.add('fade-out');
+
+      // Animate Lid
+      lid.style.transform = "translateY(-120px) rotate(-20deg)";
+      lid.style.opacity = "0";
+      
+      // Zoom out box
+      setTimeout(() => {
+        container.style.transform = "scale(0) rotate(10deg)";
+        container.style.opacity = "0";
+        
+        // Show Stage
+        setTimeout(() => {
+          startScreen.classList.add('hidden');
+          stage.classList.add('active');
+          fireworks(0.5, 0.7);
+        }, 500);
+      }, 600);
+    }
+
+    let candleBlown = false;
+
+    function blowLuxCandle() {
+      if(candleBlown) return;
+      candleBlown = true;
+
+      const flame = document.getElementById('flame');
+      const instr = document.getElementById('instr');
+      const finalMsg = document.getElementById('final-msg');
+
+      flame.classList.add('off');
+      instr.style.opacity = '0';
+
+      setTimeout(() => {
+        instr.classList.add('hidden');
+        finalMsg.classList.remove('hidden');
+        finalMsg.classList.add('visible');
+      }, 500);
+
+      // GOLDEN FIREWORKS LOOP
+      let end = Date.now() + 3000;
+      let colors = ['#FFD700', '#ffffff', '#F2C94C']; 
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: colors,
+          zIndex: 999
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: colors,
+          zIndex: 999
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+      
+      setTimeout(() => {
+        confetti({
+          particleCount: 150,
+          spread: 100,
+          origin: { y: 0.6 },
+          colors: ['#FFD700', '#C5A000', '#ffffff'],
+          disableForReducedMotion: true,
+          zIndex: 999
+        });
+      }, 200);
+    }
+
+    function fireworks(x, y) {
+      confetti({
+        particleCount: 30,
+        spread: 50,
+        origin: { x: x, y: y },
+        colors: ['#FFD700', '#FFF'],
+        zIndex: 999
+      });
+    }
+  </script>
+</body>
+</html>
